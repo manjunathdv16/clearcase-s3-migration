@@ -1,2 +1,4 @@
 def validate_payment(amount):
-    return amount > 0
+    if amount <= 0:
+        raise ValueError("Payment amount must be positive")
+    return True
