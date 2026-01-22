@@ -3,5 +3,6 @@ def validate_customer(customer):
         raise ValueError("Customer name is required")
     if not customer.get("email"):
         raise ValueError("Customer email is required")
-    # DEV stricter validation
+    if "@" not in customer["email"]:
+        raise ValueError("Invalid email")
     return True
